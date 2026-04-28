@@ -10,6 +10,14 @@ import { useFonts, Delius_400Regular } from "@expo-google-fonts/delius";
 //Tela do Sobre
 import Sobre from './telas/Sobre'
 
+//Tela de Produtos
+import Produtos from './telas/Produtos/Index'
+import ListaProdutos from './telas/mocks/listaProdutos'
+
+function MenuProdutos(){
+  return <Produtos {...ListaProdutos} />
+}
+
 //Configuração do Menu
 const Tab = createBottomTabNavigator();
 
@@ -41,7 +49,7 @@ function Menu(){
               tabBarInactiveTintColor: 'gray',
             })}>
             <Tab.Screen name="Sobre" component={Sobre}/>
-            <Tab.Screen name="Produtos" component={Sobre}/>
+            <Tab.Screen name="Produtos" component={MenuProdutos}/>
             <Tab.Screen name="Perfil" component={Sobre}/>
         </Tab.Navigator>
 }
