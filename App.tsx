@@ -1,70 +1,69 @@
-import { View } from "react-native";
-//Menu
-import { NavigationContainer } from "@react-navigation/native";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+//React Navigation
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { View } from 'react-native';
+
+//Ícones
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-//Fonte
-import { useFonts, Delius_400Regular } from "@expo-google-fonts/delius";
+//Importação da Fonte
+import { useFonts, DeliusSwashCaps_400Regular } from "@expo-google-fonts/delius-swash-caps"
 
-//Tela do Sobre
-import Sobre from './telas/Sobre'
+//Menu SOBRE
+import TelaSobre from "./telas/Sobre"
 
-//Tela de Produtos
-import Produtos from './telas/Produtos/Index'
-import ListaProdutos from './telas/mocks/listaProdutos'
+//Menu PRODUTOS
+import TelaProduto from "./telas/Produtos/Index"
+import ListaProdutos from "./telas/mocks/listaProdutos"
 
 function MenuProdutos(){
-  return <Produtos {...ListaProdutos} />
+  return <TelaProduto {...ListaProdutos}/>
 }
 
-//Configuração do Menu
+/*Menu Perfil */
+import TelaPerfil from './telas/Perfil'
+
+//MENU - BOTTOM TABS
 const Tab = createBottomTabNavigator();
 
-//Cria a estrutura do menu
 function Menu(){
   return <Tab.Navigator
             screenOptions={({route})=>({
-              tabBarIcon: ({focused, color}) => {
-                let iconName;
+              tabBarIcon:({focused, color, size})=>{
+                let iconName: any;
 
-                if(route.name === "Sobre") {
-                  iconName = focused
-                  ? 'paw'
-                  : 'paw-outline';
-                } else if(route.name === "Produtos") {
-                  iconName = focused
-                  ? 'bag'
-                  : 'bag-outline';
-                } else if(route.name === "Perfil") {
-                  iconName = focused
-                  ? 'person'
-                  : 'person-outline';
+                if(route.name==="Sobre"){
+                  iconName = focused ? 'paw' : 'paw-outline';
+                }else if(route.name==="Produtos"){
+                  iconName = focused ? 'bag' : 'bag-outline';
+                }else if(route.name==="Perfil"){
+                  iconName = focused ? 'person' : 'person-outline';
                 }
-
-                return <Ionicons name={iconName} size={22} color={color}/>
+                return <Ionicons name={iconName} size={size} color={color}/>
               },
               headerShown: false,
-              tabBarActiveTintColor: 'purple',
+              tabBarActiveTintColor: '#650086',
               tabBarInactiveTintColor: 'gray',
-            })}>
-            <Tab.Screen name="Sobre" component={Sobre}/>
+            })}
+          >
+            <Tab.Screen name="Sobre" component={TelaSobre}/>
             <Tab.Screen name="Produtos" component={MenuProdutos}/>
-            <Tab.Screen name="Perfil" component={Sobre}/>
+            <Tab.Screen name="Perfil" component={TelaPerfil}/>
         </Tab.Navigator>
 }
 
 export default function App() {
 
   //Carrega a fonte
-  const [fonteCarregada] = useFonts({"Delius": Delius_400Regular});
+  const [fonteCarregada] = useFonts({"FontePadrao": DeliusSwashCaps_400Regular});
 
-  //Verifica se a fonte está carregada
+  //Verifica se a fonte foi carregada
   if(!fonteCarregada){
-    return <View></View>
+    return <View />
   }
 
   return <NavigationContainer>
             <Menu />
-        </NavigationContainer>;
+        </NavigationContainer>
+  
 }

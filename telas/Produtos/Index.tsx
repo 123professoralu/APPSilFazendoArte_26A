@@ -1,15 +1,15 @@
 import { FlatList, View } from "react-native";
 
-import TextoPadrao from "../../componentes/TextoPadrao";
-import CadaProduto from "../Produtos/Produto";
+import CadaProduto from './Produto'
+import Style from './estiloProd'
+import Texto from '../../componentes/Texto'
 
 export default function Index({itens}:any){
-    return <View>
-        <TextoPadrao>{itens.titulo}</TextoPadrao>
-        <FlatList 
-            data={itens.lista}
-            renderItem={({item})=> <CadaProduto item={item} />}
-            keyExtractor={itens.lista.id}
-        />
-    </View>
+    return <View style={Style.corFundo}>
+                <Texto estiloEspecifico={Style.titulo}>{itens.titulo}</Texto>
+                <FlatList
+                    data={itens.lista}
+                    renderItem={({item})=> <CadaProduto produto={item} />}
+                    keyExtractor={itens.lista.id}/>
+            </View>
 }
